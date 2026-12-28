@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>いちろー / 1R0U — Portfolio</title>
+  <meta name="claude:search" content="個人のポートフォリオサイト。自己紹介、これまで作ったアプリやゲームの作品一覧、使ってきた技術、連絡先を載せている。クリーム色とコーラルの水玉デザインで、作品カードをクリックすると詳細が開く。">
+  <meta name="description" content="いちろー（1R0U）のポートフォリオ。これまでに作ったアプリやゲームを紹介しています。">
+  <meta property="og:title" content="いちろー / 1R0U — Portfolio">
+  <meta property="og:description" content="いちろー（1R0U）のポートフォリオ。これまでに作ったアプリやゲームを紹介しています。">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f4f0e6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#about">本文へスキップ</a>
+
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="トップへ">
+      <span class="nav__mark">1R</span><span class="nav__name" id="navName"></span>
+    </a>
+    <nav class="nav__links" aria-label="メイン">
+      <a href="#about">About</a>
+      <a href="#works">Works</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO（中身は assets/js/profile.js から入る） -->
+    <section class="hero">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero__inner">
+        <div class="hero__avatar" id="avatar"></div>
+        <div class="hero__text">
+          <p class="hero__org" id="heroOrg"></p>
+          <p class="hero__role" id="heroRole"></p>
+          <h1 class="hero__name" id="heroName"></h1>
+          <p class="hero__en" id="heroNameEn"></p>
+          <p class="hero__lead" id="heroLead"></p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#works">作品を見る</a>
+            <a class="btn" href="#about">自己紹介</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <header class="section__head">
+        <h2 class="section__title">About</h2>
+        <p class="section__sub">自己紹介</p>
+      </header>
+      <div class="about">
+        <dl class="facts" id="facts"></dl>
+        <div class="about__main" id="aboutMain"></div>
+      </div>
+    </section>
+
+    <!-- WORKS -->
+    <section class="section" id="works">
+      <header class="section__head">
+        <h2 class="section__title">Works</h2>
+        <p class="section__sub">作ってきたもの</p>
+      </header>
+      <div class="filters" role="tablist" aria-label="絞り込み">
+        <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">すべて</button>
+        <button class="chip" data-filter="app" role="tab" aria-selected="false">アプリ</button>
+        <button class="chip" data-filter="game" role="tab" aria-selected="false">ゲーム</button>
+        <button class="chip" data-filter="hackathon" role="tab" aria-selected="false">ハッカソン</button>
+        <button class="chip" data-filter="solo" role="tab" aria-selected="false">個人開発</button>
+        <button class="chip" data-filter="team" role="tab" aria-selected="false">チーム開発</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <header class="section__head">
+        <h2 class="section__title">Skills</h2>
+        <p class="section__sub">使ってきた技術</p>
+      </header>
+      <div class="skills" id="skillList"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <header class="section__head">
+        <h2 class="section__title">Contact</h2>
+        <p class="section__sub">連絡先</p>
+      </header>
+      <p class="contact__text" id="contactText"></p>
+      <ul class="links" id="links"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="dots dots--light" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="footer__inner">
+      <p class="footer__name" id="footOrg"></p>
+      <ul class="links links--footer" id="footLinks"></ul>
+      <p class="footer__copy">© <span id="year"></span> <span id="footName"></span></p>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle">
+    <div class="modal__body" id="modalBody"></div>
+  </dialog>
+
+  <script src="assets/js/profile.js"></script>
+  <script src="assets/js/works.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
